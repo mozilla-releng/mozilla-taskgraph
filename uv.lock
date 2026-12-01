@@ -1771,7 +1771,8 @@ name = "mozilla-taskgraph"
 version = "5.0.1"
 source = { editable = "." }
 dependencies = [
-    { name = "taskcluster-taskgraph" },
+    { name = "taskcluster-taskgraph", version = "24.9.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.10'" },
+    { name = "taskcluster-taskgraph", version = "25.0.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
 ]
 
 [package.dev-dependencies]
@@ -1799,7 +1800,7 @@ docs = [
 docs = ">=3.13"
 
 [package.metadata]
-requires-dist = [{ name = "taskcluster-taskgraph", specifier = ">=19.1,<25" }]
+requires-dist = [{ name = "taskcluster-taskgraph", specifier = ">=19.1,<26" }]
 
 [package.metadata.requires-dev]
 dev = [
@@ -3379,29 +3380,58 @@ wheels = [
 
 [[package]]
 name = "taskcluster-taskgraph"
-version = "24.6.0"
+version = "24.9.0"
 source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version < '3.10'",
+]
 dependencies = [
     { name = "appdirs" },
-    { name = "cookiecutter", version = "2.6.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.10'" },
-    { name = "cookiecutter", version = "2.7.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
+    { name = "cookiecutter", version = "2.6.0", source = { registry = "https://pypi.org/simple" } },
     { name = "json-e" },
-    { name = "mozilla-repo-urls", version = "0.1.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
-    { name = "mozilla-repo-urls", version = "0.2.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
-    { name = "msgspec", version = "0.20.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.10'" },
-    { name = "msgspec", version = "0.22.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
+    { name = "mozilla-repo-urls", version = "0.1.1", source = { registry = "https://pypi.org/simple" } },
+    { name = "msgspec", version = "0.20.0", source = { registry = "https://pypi.org/simple" } },
     { name = "pyyaml" },
     { name = "redo" },
-    { name = "requests", version = "2.32.5", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.10'" },
-    { name = "requests", version = "2.34.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.10'" },
+    { name = "requests", version = "2.32.5", source = { registry = "https://pypi.org/simple" } },
     { name = "slugid" },
     { name = "taskcluster" },
     { name = "taskcluster-urls" },
     { name = "voluptuous" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/88/39/d7d4279bf209325de45fb2da3df4625b0ec62715cf4e84b47e72390e4073/taskcluster_taskgraph-24.6.0.tar.gz", hash = "sha256:e3545685fdd098ef3c32696e5180d34200dbf5e8e409bdf94107a53837414581", size = 691509, upload-time = "2026-10-30T14:21:00.827Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/2e/9e/2e21289a7e466f21f109217d4bfed002234e7da7e1da88dc9549a63a729c/taskcluster_taskgraph-24.9.0.tar.gz", hash = "sha256:8ccf063bd4c709863be8b67a471ae5ca29c1f5d3d614f3a27c75cf841d05494d", size = 750008, upload-time = "2026-11-16T18:46:46.449Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/cd/12/16e89f4aed9804c536684e46739d3ad07c67196ba55ac0b69643b1fde4ce/taskcluster_taskgraph-24.6.0-py3-none-any.whl", hash = "sha256:596a9ab202165d4e7a85603ff6543288f6fbb589e8a11630e3f72f43e7c6318d", size = 223021, upload-time = "2026-10-30T14:20:59.101Z" },
+    { url = "https://files.pythonhosted.org/packages/66/4c/9995b5ceaa440bb130004a0a7814915431e54b21dce2ecc66754d88df551/taskcluster_taskgraph-24.9.0-py3-none-any.whl", hash = "sha256:fb01a08862fef3b09aba1280c770ccb34a30f643c293725b96050ba693521a28", size = 227933, upload-time = "2026-11-16T18:46:44.671Z" },
+]
+
+[[package]]
+name = "taskcluster-taskgraph"
+version = "25.0.0"
+source = { registry = "https://pypi.org/simple" }
+resolution-markers = [
+    "python_full_version >= '3.13'",
+    "python_full_version == '3.12.*'",
+    "python_full_version == '3.11.*'",
+    "python_full_version == '3.10.*'",
+]
+dependencies = [
+    { name = "appdirs" },
+    { name = "cookiecutter", version = "2.7.1", source = { registry = "https://pypi.org/simple" } },
+    { name = "json-e" },
+    { name = "mozilla-repo-urls", version = "0.1.1", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.11'" },
+    { name = "mozilla-repo-urls", version = "0.2.2", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version >= '3.11'" },
+    { name = "msgspec", version = "0.22.0", source = { registry = "https://pypi.org/simple" } },
+    { name = "pyyaml" },
+    { name = "redo" },
+    { name = "requests", version = "2.34.2", source = { registry = "https://pypi.org/simple" } },
+    { name = "slugid" },
+    { name = "taskcluster" },
+    { name = "taskcluster-urls" },
+    { name = "voluptuous" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/37/37/150f6ae55ffe9a049e94a222586b6491e217742fcf2b7613deac0e685766/taskcluster_taskgraph-25.0.0.tar.gz", hash = "sha256:cac34eb1b6c75db99a7f4f6665d9ea809c280174380a76b4b24ca61885d6882b", size = 642082, upload-time = "2026-11-18T17:22:21.797Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/92/a3/226a90dea69c9fe3d387af8f3864db24699b3e4277f926cdf6e946409680/taskcluster_taskgraph-25.0.0-py3-none-any.whl", hash = "sha256:75d633feeeb220862aa97e24d68dec1c789f7d31e51278f048682274165705d9", size = 228847, upload-time = "2026-11-18T17:22:20.106Z" },
 ]
 
 [[package]]
