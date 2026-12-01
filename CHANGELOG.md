@@ -1,3 +1,9 @@
+## 6.0.0 (2026-12-01)
+
+### Changed
+
+- Drop support for python 3.9
+
 ## 5.0.1 (2026-08-07)
 
 ### Fix

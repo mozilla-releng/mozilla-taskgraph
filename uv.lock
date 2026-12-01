@@ -1768,7 +1768,7 @@ wheels = [
 
 [[package]]
 name = "mozilla-taskgraph"
-version = "5.0.1"
+version = "6.0.0"
 source = { editable = "." }
 dependencies = [
     { name = "taskcluster-taskgraph", version = "24.9.0", source = { registry = "https://pypi.org/simple" }, marker = "python_full_version < '3.10'" },
