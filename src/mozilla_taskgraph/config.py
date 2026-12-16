@@ -1,14 +1,13 @@
 from textwrap import dedent
-from typing import Optional, Union
 
 from taskgraph import config as tg
 from taskgraph.util.schema import Schema
 
 
 class ShipitConfig(Schema, forbid_unknown_fields=False, kw_only=True):
-    product: Optional[str] = None
-    release_format: Optional[str] = None
-    scope_prefix: Optional[str] = None
+    product: str | None = None
+    release_format: str | None = None
+    scope_prefix: str | None = None
 
 
 if isinstance(tg.graph_config_schema, type) and issubclass(
@@ -20,18 +19,18 @@ if isinstance(tg.graph_config_schema, type) and issubclass(
         """Extends the upstream GraphConfigSchema with Mozilla-specific fields."""
 
         # Ship It integration settings.
-        shipit: Optional[ShipitConfig] = None
+        shipit: ShipitConfig | None = None
         # Python path of the form ``<module>:<obj>`` pointing to a function
         # that takes a set of parameters as input and returns the version
         # string to use for release tasks.
         # Defaults to ``mozilla_taskgraph.version:default_parser``.
-        version_parser: Optional[str] = None
+        version_parser: str | None = None
         # Mapping of project to the branches that should be considered
         # "production" releases. A value of ``True`` means all branches of the
         # project are release branches, while a list restricts releases to the
         # named branches. Consumed by
         # ``mozilla_taskgraph.util.attributes:release_level``.
-        release_branches: Optional[dict[str, Union[bool, list[str]]]] = None
+        release_branches: dict[str, bool | list[str]] | None = None
 
 else:
     # Legacy voluptuous-based graph_config_schema (e.g. gecko_taskgraph override).

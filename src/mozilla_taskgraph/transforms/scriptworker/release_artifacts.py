@@ -8,7 +8,6 @@ release tasks.
 """
 
 import os
-from typing import Optional
 
 from taskgraph.transforms.base import TransformSequence
 from taskgraph.transforms.task import TaskDescriptionSchema
@@ -20,7 +19,7 @@ transforms = TransformSequence()
 
 class ReleaseArtifactsSchema(Schema, forbid_unknown_fields=False, kw_only=True):
     worker_type: TaskDescriptionSchema.__annotations__["worker_type"]  # type: ignore  # noqa: F821
-    release_artifacts: Optional[list[str]] = None
+    release_artifacts: list[str] | None = None
 
 
 transforms.add_validate(ReleaseArtifactsSchema)

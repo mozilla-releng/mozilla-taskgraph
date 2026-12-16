@@ -1,7 +1,6 @@
 import inspect
 import json
 from pprint import pprint
-from typing import Optional
 
 import pytest
 from taskgraph.transforms.base import TransformConfig
@@ -21,9 +20,9 @@ def build_payload(make_graph_config, make_transform_config, parameters):
     def inner(
         name: str,
         worker: dict,
-        extra_params: Optional[dict] = None,
-        raises: Optional[Exception] = None,
-    ) -> Optional[tuple[dict, dict]]:
+        extra_params: dict | None = None,
+        raises: Exception | None = None,
+    ) -> tuple[dict, dict] | None:
         extra_params = extra_params or {}
 
         worker.setdefault("implementation", name)
