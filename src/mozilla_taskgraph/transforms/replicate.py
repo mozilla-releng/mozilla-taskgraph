@@ -4,7 +4,6 @@
 
 import os
 import re
-from typing import Optional, Union
 
 from taskcluster.exceptions import TaskclusterRestFailure
 from taskgraph.transforms.base import TransformSequence
@@ -36,14 +35,14 @@ class ReplicateConfig(Schema):
     #
     # Matching is performed by the :func:`~taskgraph.util.attrmatch`
     # utility function.
-    include_attrs: Optional[dict[str, Union[str, list[str]]]] = None
+    include_attrs: dict[str, str | list[str]] | None = None
     # A dict of attribute key/value pairs that targeted tasks will be
     # filtered on. Targeted tasks must *not match any* of the given
     # attributes or they will be ignored.
     #
     # Matching is performed by the :func:`~taskgraph.util.attrmatch`
     # utility function.
-    exclude_attrs: Optional[dict[str, Union[str, list[str]]]] = None
+    exclude_attrs: dict[str, str | list[str]] | None = None
 
 
 class ReplicateSchema(Schema, forbid_unknown_fields=False, kw_only=True):

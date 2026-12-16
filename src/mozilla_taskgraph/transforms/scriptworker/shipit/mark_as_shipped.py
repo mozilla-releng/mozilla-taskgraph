@@ -4,7 +4,6 @@
 
 import os
 from textwrap import dedent
-from typing import Optional
 
 from taskgraph.transforms.base import TransformSequence
 from taskgraph.util.schema import Schema, optionally_keyed_by, resolve_keyed_by
@@ -13,10 +12,10 @@ transforms = TransformSequence()
 
 
 class MarkAsShippedSchema(Schema, forbid_unknown_fields=False, kw_only=True):
-    name: Optional[str] = None
-    shipit_product: Optional[
-        optionally_keyed_by("build-type", str, use_msgspec=True)
-    ] = None
+    name: str | None = None
+    shipit_product: optionally_keyed_by("build-type", str, use_msgspec=True) | None = (
+        None
+    )
 
 
 transforms.add_validate(MarkAsShippedSchema)

@@ -2,7 +2,7 @@ import binascii
 import json
 import os
 from base64 import b64decode
-from typing import Literal, Optional, Union
+from typing import Literal
 
 from taskgraph.transforms.task import payload_builder
 from taskgraph.util.schema import Schema, taskref_or_string_msgspec
@@ -19,10 +19,10 @@ class BitriseConfig(
     app: str
     # List of workflows to trigger on specified app.
     # Can also be an object that maps workflow_ids to environment variables.
-    workflows: list[Union[str, dict[str, list[dict[str, taskref_or_string_msgspec]]]]]
+    workflows: list[str | dict[str, list[dict[str, taskref_or_string_msgspec]]]]
     # Directory prefix to store artifacts. Set this to 'public'
     # to create public artifacts.
-    artifact_prefix: Optional[str] = None
+    artifact_prefix: str | None = None
 
 
 class ScriptworkerBitriseSchema(Schema, forbid_unknown_fields=False, kw_only=True):
@@ -150,14 +150,14 @@ class SigningUpstreamArtifact(
     # Signing formats to use on each of the paths
     formats: list[str]
     # Only For MSI, optional for the signed Installer
-    authenticode_comment: Optional[str] = None
+    authenticode_comment: str | None = None
 
 
 class ScriptworkerSigningSchema(Schema, forbid_unknown_fields=False, kw_only=True):
     signing_type: str
     # list of artifact URLs for the artifacts that should be signed
     upstream_artifacts: list[SigningUpstreamArtifact]
-    max_run_time: Optional[int] = None
+    max_run_time: int | None = None
 
 
 @payload_builder(
@@ -223,7 +223,7 @@ class AndroidL10nImportConfig(Schema):
 class PlatformConfig(Schema):
     platforms: list[str]
     path: str
-    format: Optional[str] = None
+    format: str | None = None
 
 
 class L10nBumpInfo(Schema):
@@ -232,13 +232,13 @@ class L10nBumpInfo(Schema):
     l10n_repo_url: str
     l10n_repo_target_branch: str
     platform_configs: list[PlatformConfig]
-    ignore_config: Optional[object] = None
+    ignore_config: object | None = None
 
 
 class TagConfig(Schema):
     types: list[Literal["buildN", "release"]]
     revision: str
-    hg_repo_url: Optional[str]
+    hg_repo_url: str | None
 
 
 class VersionBumpConfig(Schema):
@@ -248,13 +248,13 @@ class VersionBumpConfig(Schema):
 class VersionFileStrict(Schema):
     filename: str
     version_bump: str
-    new_suffix: Optional[str] = None
+    new_suffix: str | None = None
 
 
 class VersionFile(Schema):
     filename: str
-    version_bump: Optional[str] = None
-    new_suffix: Optional[str] = None
+    version_bump: str | None = None
+    new_suffix: str | None = None
 
 
 # the remaining action types all end up using the "merge_day"
@@ -274,9 +274,9 @@ class MainBumpConfig(Schema):
     fetch_version_from: str
     version_files: list[VersionFileStrict]
     to_revision: str = ""
-    replacements: Optional[list[list[str]]] = None
-    regex_replacements: Optional[list[list[str]]] = None
-    end_tag: Optional[str] = None
+    replacements: list[list[str]] | None = None
+    regex_replacements: list[list[str]] | None = None
+    end_tag: str | None = None
 
 
 class EarlyToLateBetaConfig(Schema):
@@ -286,7 +286,7 @@ class EarlyToLateBetaConfig(Schema):
     # for it.
     fetch_version_from: str
     to_revision: str = ""
-    replacements: Optional[list[list[str]]] = None
+    replacements: list[list[str]] | None = None
 
 
 class UpliftConfig(Schema):
@@ -296,31 +296,31 @@ class UpliftConfig(Schema):
     to_branch: str
     from_revision: str = ""
     to_revision: str = ""
-    replacements: Optional[list[list[str]]] = None
-    base_tag: Optional[str] = None
-    end_tag: Optional[str] = None
-    l10n_bump_info: Optional[list[L10nBumpInfo]] = None
+    replacements: list[list[str]] | None = None
+    base_tag: str | None = None
+    end_tag: str | None = None
+    l10n_bump_info: list[L10nBumpInfo] | None = None
 
 
 class LandoAction(Schema, forbid_unknown_fields=False, kw_only=True):
-    android_l10n_sync: Optional[AndroidL10nSyncConfig] = None
-    android_l10n_import: Optional[AndroidL10nImportConfig] = None
-    l10n_bump: Optional[list[L10nBumpInfo]] = None
-    tag: Optional[TagConfig] = None
-    version_bump: Optional[VersionBumpConfig] = None
-    esr_bump: Optional[EsrBumpConfig] = None
-    main_bump: Optional[MainBumpConfig] = None
-    early_to_late_beta: Optional[EarlyToLateBetaConfig] = None
-    uplift: Optional[UpliftConfig] = None
+    android_l10n_sync: AndroidL10nSyncConfig | None = None
+    android_l10n_import: AndroidL10nImportConfig | None = None
+    l10n_bump: list[L10nBumpInfo] | None = None
+    tag: TagConfig | None = None
+    version_bump: VersionBumpConfig | None = None
+    esr_bump: EsrBumpConfig | None = None
+    main_bump: MainBumpConfig | None = None
+    early_to_late_beta: EarlyToLateBetaConfig | None = None
+    uplift: UpliftConfig | None = None
 
 
 class ScriptworkerLandoSchema(Schema, forbid_unknown_fields=False, kw_only=True):
     lando_repo: str
     actions: list[LandoAction]
-    ignore_closed_tree: Optional[bool] = None
-    dontbuild: Optional[bool] = None
-    force_dry_run: Optional[bool] = None
-    matrix_rooms: Optional[list[str]] = None
+    ignore_closed_tree: bool | None = None
+    dontbuild: bool | None = None
+    force_dry_run: bool | None = None
+    matrix_rooms: list[str] | None = None
 
 
 @payload_builder(
@@ -516,7 +516,7 @@ class ScriptworkerBeetmoverDataSchema(
     bucket: str
     project: str
     data_map: list[DataMapEntry]
-    dry_run: Optional[bool] = None
+    dry_run: bool | None = None
 
 
 @payload_builder(
